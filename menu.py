@@ -9,6 +9,7 @@ class Menu:
         self.center_y = screen.get_height() // 2
         self.difficulties = ["easy", "medium", "hard", "challenger"]
         self.chosen_difficulty = None
+        self.title_font = pygame.font.SysFont(None, 100)
         self.buttons = []
         self.maps = []
 
@@ -39,6 +40,10 @@ class Menu:
 
     def draw(self):
         self.screen.fill((30, 30, 30))
+
+        title = self.title_font.render("FLY_IN", True, "white")
+        title_rect = title.get_rect(center = (self.center_x, 300))
+        self.screen.blit(title, title_rect)
 
         for i, (button, item) in enumerate(self.buttons):
             if isinstance(item, Path):

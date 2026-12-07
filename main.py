@@ -28,11 +28,12 @@ while running:
             if renderer.back_button.collidepoint(event.pos):
                 playing = False
                 menu.show_difficulties()
-        
+
         if not playing:
             selected_map = menu.handle_event(event)
             if selected_map:
                 map_data = get_text_file(str(selected_map))
+                renderer.center_map(map_data)
                 playing = True
 
     screen.fill((30, 30, 30))
