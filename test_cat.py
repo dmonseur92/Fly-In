@@ -1,6 +1,8 @@
 import sys
 import random
 import pygame
+import random
+from pathlib import Path
 
 pygame.init()
 
@@ -10,23 +12,26 @@ pygame.display.set_caption("FLY_IN 🐈")
 
 clock = pygame.time.Clock()
 
-background = pygame.image.load("assets/img/background.jpg").convert()
+background = pygame.image.load("img/mountain.jpg").convert()
 background = pygame.transform.scale(background, (width, height))
 
-mouse = pygame.image.load("assets/img/mouse.jpg").convert_alpha()
+mouse = pygame.image.load("img/mouse.jpg").convert_alpha()
 mouse = pygame.transform.scale(mouse, (200, 200))
 mouse_rect = mouse.get_rect(topleft=(0, 0))
 
-image_files = [
-    "assets/img/noodle.jpg",
-    "assets/img/ramen.jpg",
-    "assets/img/catM.png",
-]
+image_files = list(Path("img/catndog").glob("*.png"))
+filename = random.choice(image_files)
+
+image_files = list(Path("img/catndog").glob("*.png"))
 
 cats = []
 
-for filename in image_files:
-    image = pygame.image.load(filename).convert()
+nb_cats = random.randint(5, 10)
+
+for _ in range(nb_cats):
+    filename = random.choice(image_files)
+
+    image = pygame.image.load(filename).convert_alpha()
     image = pygame.transform.scale(image, (300, 300))
 
     rect = image.get_rect()
@@ -34,8 +39,8 @@ for filename in image_files:
     rect.y = random.randint(0, height - rect.height)
 
     speed = [
-        random.choice([-15, 15]),
-        random.choice([-15, 15]),
+        random.choice([-5, 5]),
+        random.choice([-5, 5]),
     ]
 
     cats.append({
