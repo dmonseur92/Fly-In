@@ -29,7 +29,6 @@ cats = []
 nb_cats = random.randint(5, 10)
 
 for _ in range(nb_cats):
-    filename = random.choice(image_files)
 
     image = pygame.image.load(filename).convert_alpha()
     image = pygame.transform.scale(image, (300, 300))

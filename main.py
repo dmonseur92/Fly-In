@@ -3,10 +3,28 @@ from parsing import get_text_file
 from renderer import Renderer
 from menu import Menu
 
+
 pygame.init()
 
 screen = pygame.display.set_mode((0, 0), pygame.RESIZABLE)
 pygame.display.set_caption("FLY_IN 🐈")
+
+def load_background(difficulty):
+    backgrounds = {
+        "easy": "img/background/castle.png",
+        "medium": "img/background/forest.png",
+        "hard": "img/background/terrace.png",
+        "challenger": "img/background/throne.png",
+    }
+
+    image = pygame.image.load(backgrounds[difficulty]).convert()
+    return pygame.transform.scale(image, screen.get_size())
+
+menu_image = pygame.image.load(
+    "img/background/catlooween.png"
+).convert()
+
+menu_background = pygame.transform.scale(menu_image, screen.get_size())
 
 clock = pygame.time.Clock()
 renderer = Renderer(screen)
@@ -33,10 +51,13 @@ while running:
             selected_map = menu.handle_event(event)
             if selected_map:
                 map_data = get_text_file(str(selected_map))
+                background = load_background(menu.chosen_difficulty)
                 renderer.center_map(map_data)
                 playing = True
-
-    screen.fill((30, 30, 30))
+    if playing:
+        screen.blit(background, (0, 0))
+    else:
+        screen.blit(menu_background, (0, 0))
 
     if playing:
         renderer.draw_connections(map_data)

@@ -39,8 +39,6 @@ class Menu:
         self.buttons.append((back_button, "BACK"))
 
     def draw(self):
-        self.screen.fill((30, 30, 30))
-
         title = self.title_font.render("FLY_IN", True, "white")
         title_rect = title.get_rect(center = (self.center_x, 300))
         self.screen.blit(title, title_rect)
