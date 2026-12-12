@@ -18,6 +18,13 @@ class Zone(BaseModel):
     start: bool = Field(default=False)
     end: bool = Field(default=False)
 
+class Drone(BaseModel):
+    id: int
+    image: str | None = None
+    current_zone : Zone
+    target_zone : Zone| None = None
+    position: tuple[float, float]
+
 # class StartZone(Zone):
 #     max_capacity: int | None = None
 #     @field_validator("max_capacity", mode="before")

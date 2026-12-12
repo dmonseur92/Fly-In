@@ -12,17 +12,14 @@ pygame.display.set_caption("FLY_IN 🐈")
 
 clock = pygame.time.Clock()
 
-background = pygame.image.load("img/mountain.jpg").convert()
+background = pygame.image.load("img/background/whateverthisis.png").convert()
 background = pygame.transform.scale(background, (width, height))
 
-mouse = pygame.image.load("img/mouse.jpg").convert_alpha()
-mouse = pygame.transform.scale(mouse, (200, 200))
-mouse_rect = mouse.get_rect(topleft=(0, 0))
 
-image_files = list(Path("img/catndog").glob("*.png"))
-filename = random.choice(image_files)
+cats_images = list(Path("img/catndog").glob("*.png"))
+filename = random.choice(cats_images)
 
-image_files = list(Path("img/catndog").glob("*.png"))
+cats_images = list(Path("img/catndog").glob("*.png"))
 
 cats = []
 
@@ -112,21 +109,8 @@ while running:
                         rect1.bottom = rect2.top
                     else:
                         rect1.top = rect2.bottom
-
-    for cat in cats:
-        touching = cat["rect"].colliderect(mouse_rect)
-
-        if touching and not cat["last_mouse_collision"]:
-            print("MIAM !")
-
-        cat["last_mouse_collision"] = touching
-
     for cat in cats:
         screen.blit(cat["image"], cat["rect"])
-
-    mouse_rect.center = pygame.mouse.get_pos()
-    screen.blit(mouse, mouse_rect)
-
     pygame.display.flip()
     clock.tick(60)
 

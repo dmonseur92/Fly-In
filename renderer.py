@@ -1,5 +1,7 @@
 import pygame
-from maps import Zone, Map, ZoneType
+from maps import Zone, Map, ZoneType, Drone
+import random
+from pathlib import Path
 
 class Renderer:
 
@@ -11,6 +13,7 @@ class Renderer:
         self.back_button = pygame.Rect(20, 20, 250, 60)
         self.offset_x = 0
         self.offset_y = 0
+        self.drones = []
 
     def center_map(self, map_data):
         min_x = min(zone.x for zone in map_data.zone_list)
@@ -66,6 +69,44 @@ class Renderer:
             pos2 = self.grid_to_screen(zone2.x, zone2.y)
 
             pygame.draw.line(self.screen, "white", pos1, pos2, 3)
+
+    def create_drones(self, map_data):
+        self.drones.clear()
+
+        start_zone = next(
+            zone for zone in map_data.zone_list if zone.start
+        )
+
+        drone_images = list(Path("img/catndog").glob("*.png"))
+        selected_images = random.sample(drone_images, map_data.nbr_drones)
+
+        for i, img in enumerate(selected_images):
+            drone = Drone(
+                id=i,
+                image=str(img),
+                current_zone=start_zone,
+                position=self.grid_to_screen(
+                    float(start_zone.x) - 0.15,
+                    float(start_zone.y) + 0.25
+                ),
+            )
+            self.drones.append(drone)
+        print(len(self.drones))
+
+    def draw_drones(self):
+        for drone in self.drones:
+            image = pygame.image.load(drone.image).convert_alpha()
+            image = pygame.transform.scale(image, (200, 200))
+            rect = image.get_rect(center=self.grid_to_screen(
+                drone.current_zone.x,
+                drone.current_zone.y
+            ))
+            self.screen.blit(image, rect)
+
+        # rect = image.get_rect()
+        # rect.x = random.randint(0, width - rect.width)
+        # rect.y = random.randint(0, height - rect.height)
+
 
     def draw_back_button(self):
         pygame.draw.rect(self.screen, "white", self.back_button, 2)

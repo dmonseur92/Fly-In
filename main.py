@@ -53,6 +53,7 @@ while running:
                 map_data = get_text_file(str(selected_map))
                 background = load_background(menu.chosen_difficulty)
                 renderer.center_map(map_data)
+                renderer.create_drones(map_data)
                 playing = True
     if playing:
         screen.blit(background, (0, 0))
@@ -62,6 +63,7 @@ while running:
     if playing:
         renderer.draw_connections(map_data)
         renderer.draw_zones(map_data)
+        renderer.draw_drones()
         renderer.draw_back_button()
     else:
         menu.draw()
