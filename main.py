@@ -2,11 +2,12 @@ import pygame
 from parsing import get_text_file
 from renderer import Renderer
 from menu import Menu
+from maps import Map, Zone
 
 
 pygame.init()
 
-screen = pygame.display.set_mode((0, 0), pygame.RESIZABLE)
+screen = pygame.display.set_mode((1680, 1000), pygame.RESIZABLE)
 pygame.display.set_caption("FLY_IN 🐈")
 
 def load_background(difficulty):
@@ -33,8 +34,10 @@ menu = Menu(screen)
 playing = False
 map_data = None
 running = True
+moving = False
 
 while running:
+    i = 0
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
@@ -47,6 +50,12 @@ while running:
                 playing = False
                 menu.show_difficulties()
 
+        if playing and event.type == pygame.MOUSEBUTTONDOWN:
+             if renderer.move_button.collidepoint(event.pos):
+                moving = True
+                renderer.move_drones(map_data)
+
+
         if not playing:
             selected_map = menu.handle_event(event)
             if selected_map:
@@ -54,6 +63,7 @@ while running:
                 background = load_background(menu.chosen_difficulty)
                 renderer.center_map(map_data)
                 renderer.create_drones(map_data)
+                print(map_data)
                 playing = True
     if playing:
         screen.blit(background, (0, 0))
@@ -65,6 +75,7 @@ while running:
         renderer.draw_zones(map_data)
         renderer.draw_drones()
         renderer.draw_back_button()
+        renderer.draw_move_button()
     else:
         menu.draw()
 

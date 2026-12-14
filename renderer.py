@@ -11,6 +11,7 @@ class Renderer:
         self.center = screen.get_rect().center
         self.font = pygame.font.SysFont(None, 40)
         self.back_button = pygame.Rect(20, 20, 250, 60)
+        self.move_button = pygame.Rect(400, 20, 100, 60)
         self.offset_x = 0
         self.offset_y = 0
         self.drones = []
@@ -86,20 +87,19 @@ class Renderer:
                 image=str(img),
                 current_zone=start_zone,
                 position=self.grid_to_screen(
-                    float(start_zone.x) - 0.15,
-                    float(start_zone.y) + 0.25
+                    float(start_zone.x),
+                    float(start_zone.y)
                 ),
             )
             self.drones.append(drone)
-        print(len(self.drones))
 
     def draw_drones(self):
         for drone in self.drones:
             image = pygame.image.load(drone.image).convert_alpha()
             image = pygame.transform.scale(image, (200, 200))
             rect = image.get_rect(center=self.grid_to_screen(
-                drone.current_zone.x,
-                drone.current_zone.y
+                drone.current_zone.x ,
+                drone.current_zone.y - 0.25
             ))
             self.screen.blit(image, rect)
 
@@ -108,8 +108,37 @@ class Renderer:
         # rect.y = random.randint(0, height - rect.height)
 
 
+
+    def get_next_zones(self, drone, map_data):
+        zones = {zone.name: zone for zone in map_data.zone_list}
+        next_zones = []
+
+        for connection in map_data.connexion_list:
+            start, end = connection.split("-")
+
+            if start == drone.current_zone.name:
+                next_zones.append(zones[end])
+
+            elif end == drone.current_zone.name:
+                next_zones.append(zones[start])
+
+        return next_zones
+
+    def move_drones(self, map_data):
+        for drone in self.drones:
+            next_zones = self.get_next_zones(drone, map_data)
+
+            if next_zones:
+                drone.current_zone = next_zones[0]
+
     def draw_back_button(self):
         pygame.draw.rect(self.screen, "white", self.back_button, 2)
         text = self.font.render("BACK TO MENU", True, "white")
         text_rect = text.get_rect(center=self.back_button.center)
+        self.screen.blit(text, text_rect)
+
+    def draw_move_button(self):
+        pygame.draw.rect(self.screen, "white", self.move_button, 2)
+        text = self.font.render("|>", True, "white")
+        text_rect = text.get_rect(center=self.move_button.center)
         self.screen.blit(text, text_rect)
