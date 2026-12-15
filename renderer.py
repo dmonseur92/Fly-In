@@ -49,7 +49,12 @@ class Renderer:
             color = pygame.Color("white")
         pygame.draw.circle(self.screen, color, position, 40)
         font = pygame.font.SysFont(None, 36)
-        text = font. render(f"0 / {zone.max_drones}", True, "white")
+        if zone.start is True:
+            text = font. render(f"START", True, "white")
+        elif zone.end is True:
+            text = font. render(f"END", True, "white")
+        else:
+            text = font. render(f"{zone.reserved} / {zone.max_drones}", True, "white")
         position = self.grid_to_screen(zone.x - 0.15, zone.y + 0.25)
         self.screen.blit(text, position)
 
@@ -106,30 +111,6 @@ class Renderer:
         # rect = image.get_rect()
         # rect.x = random.randint(0, width - rect.width)
         # rect.y = random.randint(0, height - rect.height)
-
-
-
-    def get_next_zones(self, drone, map_data):
-        zones = {zone.name: zone for zone in map_data.zone_list}
-        next_zones = []
-
-        for connection in map_data.connexion_list:
-            start, end = connection.split("-")
-
-            if start == drone.current_zone.name:
-                next_zones.append(zones[end])
-
-            elif end == drone.current_zone.name:
-                next_zones.append(zones[start])
-
-        return next_zones
-
-    def move_drones(self, map_data):
-        for drone in self.drones:
-            next_zones = self.get_next_zones(drone, map_data)
-
-            if next_zones:
-                drone.current_zone = next_zones[0]
 
     def draw_back_button(self):
         pygame.draw.rect(self.screen, "white", self.back_button, 2)

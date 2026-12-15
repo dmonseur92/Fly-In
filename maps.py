@@ -14,6 +14,7 @@ class Zone(BaseModel):
     y: int
     color: str | None = None
     max_drones: int | None = Field(default=1, gt=0)
+    reserved: int = Field(default= 0)
     type: ZoneType = ZoneType.NORMAL
     start: bool = Field(default=False)
     end: bool = Field(default=False)
@@ -22,7 +23,8 @@ class Drone(BaseModel):
     id: int
     image: str | None = None
     current_zone : Zone
-    target_zone : Zone| None = None
+    previous_zone: Zone | None = None
+    target_zone : Zone | None = None
     position: tuple[float, float]
 
 # class StartZone(Zone):
